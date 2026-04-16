@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز د. رويدا الشافي</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            /* صورة خلفية احترافية */
+            background: url("https://images.unsplash.com/photo-1588776814546-ec7e7d3f6d36") no-repeat center center/cover;
+        }
+
+        /* طبقة غامقة */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        input,
+        select,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #27ae60;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+        }
+
+        button:hover {
+            background: #219150;
+        }
+
+        .contact {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>حجز كشف<br>د. رويدا عبدالغني الشافي (عيادة القلب)</h2>
+
+        <input type="text" id="name" placeholder="اسم المريض">
+        <input type="tel" id="phone" placeholder="رقم الموبايل">
+        <input type="date" id="date">
+
+        <select id="time">
+            <option value="">اختر الوقت</option>
+            <option>4:00 مساءً</option>
+            <option>5:00 مساءً</option>
+            <option>6:00 مساءً</option>
+            <option>7:00 مساءً</option>
+        </select>
+
+        <button onclick="sendWhatsApp()">احجز الآن</button>
+
+        <div class="contact">
+            📞 للتواصل: 01068058892
+        </div>
+    </div>
+
+    <script>
+        function sendWhatsApp() {
+
+            let name = document.getElementById("name").value;
+            let phone = document.getElementById("phone").value;
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+
+            if (name === "" || phone === "" || date === "" || time === "") {
+                alert("من فضلك املى كل البيانات");
+                return;
+            }
+
+            let message = `حجز جديد:
+الاسم: ${name}
+رقم المريض: ${phone}
+التاريخ: ${date}
+الوقت: ${time}`;
+
+            let encodedMessage = encodeURIComponent(message);
+
+            let whatsappNumber = "201068058892";
+
+            let url = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+
+</html>
